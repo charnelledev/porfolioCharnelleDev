@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\TestimonialController;
 
 
@@ -39,6 +40,8 @@ Route::get('/toggle-dark', function () {
     session(['dark' => !session('dark', false)]);
     return response()->noContent(); // pas de contenu retourné
 });
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function() {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // Groupe admin
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function() {
@@ -48,7 +51,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
     Route::resource('contacts', ContactController::class);
 });
 
-
+});
 // Dashboard
 // Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
 //     Route::get('/', function() { return view('admin.dashboard'); })->name('dashboard');
