@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ContactController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,12 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-// Route::view('/', 'pages.home')->name('home');
-// Route::view('/about', 'pages.about')->name('about');
-// Route::view('/services', 'pages.services')->name('services');
-// Route::view('/projects', 'pages.projects')->name('projects');
-// Route::view('/testimonials', 'pages.testimonials')->name('testimonials');
-// Route::view('/contact', 'pages.contact')->name('contact');
 
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -31,6 +26,17 @@ Route::get('/services', [PageController::class, 'services'])->name('services');
 Route::get('/projects', [PageController::class, 'projects'])->name('projects');
 Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonials');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+
+Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+
+
+Route::get('/toggle-dark', function () {
+    // Basculer la valeur de la session
+    session(['dark' => !session('dark', false)]);
+    return response()->noContent(); // pas de contenu retourné
+});
+
+
 
 
 

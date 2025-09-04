@@ -1,17 +1,27 @@
+@php
+$skills = [
+    'HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'Vue.js', 'React', 'Tailwind CSS', 'Figma', 'Adobe XD'
+];
+@endphp
+
 <x-app-layout>
-    @php $title = "À propos"; @endphp
+    @php
+        $name = "Charnelle";
+        $role = "Développeuse Fullstack & UI/UX Designer";
+        $description = "Passionnée par le web et le design, je crée des expériences utilisateurs uniques et performantes.";
+    @endphp
+
+    <x-sections.hero :name="$name" :role="$role" :description="$description" />
 
     <section class="max-w-5xl mx-auto py-20 text-center">
-        <h1 class="text-3xl md:text-4xl font-bold mb-6">À propos de moi</h1>
-        <p class="text-gray-600 dark:text-gray-300 mb-4">Je suis Charnelle, développeuse passionnée et designer UI/UX, spécialisée dans la création de sites et applications performants et modernes.</p>
-        <p class="text-gray-600 dark:text-gray-300">Avec plusieurs projets réalisés pour des clients locaux et internationaux, je combine créativité, performance et ergonomie.</p>
+        <h2 class="text-3xl font-bold mb-6">Mon parcours</h2>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">
+            Passionnée par le web et le design, j'ai travaillé sur plusieurs projets pour des startups et entreprises.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300">
+            J'allie créativité et technique pour délivrer des sites et applications performants et intuitifs.
+        </p>
     </section>
 
-    <section class="max-w-6xl mx-auto py-16 grid md:grid-cols-3 gap-6">
-        @foreach(['Laravel','Tailwind CSS','Vue.js','Figma','Alpine.js'] as $tech)
-            <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 text-center hover:shadow-lg transition">
-                <p class="font-semibold text-lg">{{ $tech }}</p>
-            </div>
-        @endforeach
-    </section>
+    <x-sections.skills :skills="$skills" />
 </x-app-layout>

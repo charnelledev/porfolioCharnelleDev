@@ -1,4 +1,6 @@
-<section class="bg-gradient-to-b from-white dark:from-gray-900 to-gray-50 dark:to-gray-900">
+@props(['name', 'role', 'description'])
+
+<section class="bg-lightBg dark:bg-darkBg transition-colors duration-500">
     <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
         <div class="space-y-6">
             <p class="inline-block px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 text-sm font-semibold">
@@ -10,15 +12,15 @@
                 {{ $role }}
             </h1>
 
-            <p class="text-gray-600 dark:text-gray-300 max-w-2xl">{{ $description }}</p>
+            <p class="text-lightTextSecondary dark:text-darkTextSecondary max-w-2xl">{{ $description }}</p>
 
             <div class="flex flex-wrap gap-3">
-                <a href="{{ route('projects') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow">Voir mes projets</a>
-                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-6 py-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">Me contacter</a>
+                <a href="{{ route('projects') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-primary dark:darkPrimary text-white rounded-lg shadow hover:opacity-90 transition-opacity duration-300">Voir mes projets</a>
+                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">Me contacter</a>
             </div>
 
             <div class="mt-6 flex flex-wrap items-center gap-4">
-                <span class="text-sm text-gray-500 dark:text-gray-400">Tech & outils :</span>
+                <span class="text-sm text-lightTextSecondary dark:text-darkTextSecondary">Tech & outils :</span>
                 <img src="/assets/logos/laravel.svg" class="h-6" />
                 <img src="/assets/logos/tailwind.svg" class="h-6" />
                 <img src="/assets/logos/vue.svg" class="h-6" />
