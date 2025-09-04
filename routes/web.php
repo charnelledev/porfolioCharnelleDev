@@ -1,9 +1,13 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
-use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\TestimonialController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -36,8 +40,34 @@ Route::get('/toggle-dark', function () {
     return response()->noContent(); // pas de contenu retourné
 });
 
+// Groupe admin
+Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function() {
+    Route::resource('projects', ProjectController::class);
+    Route::resource('services', ServiceController::class);
+    Route::resource('testimonials', TestimonialController::class);
+    Route::resource('contacts', ContactController::class);
+});
 
 
+// Dashboard
+// Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+//     Route::get('/', function() { return view('admin.dashboard'); })->name('dashboard');
+
+//     // CRUD projets
+//     Route::resource('projects', \App\Http\Controllers\Admin\ProjectController::class);
+
+//     // CRUD services
+//     Route::resource('services', \App\Http\Controllers\Admin\ServiceController::class);
+
+//     // CRUD témoignages
+//     Route::resource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
+
+//     // CRUD contacts
+//     Route::get('contacts', [\App\Http\Controllers\Admin\ContactController::class, 'index'])->name('contacts.index');
+
+//     // Logout
+//     Route::post('logout', [\App\Http\Controllers\Admin\AuthController::class, 'logout'])->name('logout');
+// });
 
 
 require __DIR__.'/auth.php';

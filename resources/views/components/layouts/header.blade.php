@@ -1,4 +1,4 @@
-<header class="bg-white dark:bg-black shadow transition-colors duration-500">
+<header class="fixed top-0 left-0 w-full bg-white dark:bg-black shadow transition-colors duration-500 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <!-- Logo -->
         <a href="{{ route('home') }}" class="font-bold text-xl text-indigo-600">Charnelle Dev</a>
@@ -22,3 +22,8 @@
         </div>
     </div>
 </header>
+
+<!-- Main content -->
+<main class="pt-24">
+    {{ $slot }}
+</main>

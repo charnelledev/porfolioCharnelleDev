@@ -23,7 +23,7 @@
                 <span class="text-sm text-lightTextSecondary dark:text-darkTextSecondary">Tech & outils :</span>
                 <img src="/assets/logos/laravel.svg" class="h-6" />
                 <img src="/assets/logos/tailwind.svg" class="h-6" />
-                <img src="/assets/logos/vue.svg" class="h-6" />
+                <img src="/assets/logos/react.svg" class="h-6" />
                 <img src="/assets/logos/figma.svg" class="h-6" />
             </div>
         </div>
