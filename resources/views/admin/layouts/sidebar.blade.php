@@ -71,7 +71,7 @@
         <hr class="my-4 border-gray-300 dark:border-gray-700">
 
         {{-- Paramètres --}}
-        <a href="{{ route('admin.settings.index') }}"
+        <a href="{{ route('admin.settings.edit') }}"
            class="flex items-center gap-2 py-2 px-4 rounded hover:bg-indigo-600 hover:text-white transition {{ request()->routeIs('admin.settings.*') ? 'bg-indigo-600 text-white' : '' }}">
             ⚙️ <span>Paramètres</span>
         </a>

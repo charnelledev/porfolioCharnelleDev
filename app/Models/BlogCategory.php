@@ -12,6 +12,7 @@ class BlogCategory extends Model
 
     public function blogs()
     {
-        return $this->belongsToMany(Blog::class,'blog_category_blog');
+        return $this->belongsToMany(Blog::class, 'blog_category_blog'); // table pivot exacte
     }
 }
+

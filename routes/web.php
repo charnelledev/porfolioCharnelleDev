@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\SettingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\ContactController;
@@ -31,14 +33,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Toggle Dark Mode
-Route::get('/toggle-dark', function () {
-    session(['dark' => !session('dark', false)]);
-    return response()->noContent();
-});
 
-// Espace Admin
-Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('projects', ProjectController::class);
@@ -47,7 +43,16 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('contacts', ContactController::class);
     Route::resource('about', AboutController::class);
     Route::resource('skills', SkillController::class);
+    Route::resource('blog', BlogController::class);
+
+    // Paramètres admin
+    Route::get('settings/edit', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('settings/update', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('settings/toggle-dark-mode', [SettingController::class, 'toggleDarkMode'])->name('settings.toggleDarkMode');
 });
+
+
+
 
 
 
