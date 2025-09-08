@@ -42,6 +42,19 @@ class ContactController extends Controller
     {
         return view('admin.contacts.edit', compact('contact'));
     }
+    public function submit(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'message' => 'required|string',
+    ]);
+
+    Contact::create($request->all());
+
+    return redirect()->back()->with('success', 'Message envoyé avec succès !');
+}
+
 
     public function update(Request $request, Contact $contact)
     {

@@ -3,33 +3,47 @@
 @section('content')
 <h1 class="text-2xl font-bold mb-6">Messages reçus</h1>
 
-<table class="w-full border-collapse">
-    <thead class="bg-gray-200 dark:bg-gray-700 text-left">
-        <tr>
-            <th class="px-4 py-2">Nom</th>
-            <th class="px-4 py-2">Email</th>
-            <th class="px-4 py-2">Message</th>
-            <th class="px-4 py-2">Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($contacts as $contact)
-        <tr class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-            <td class="px-4 py-2">{{ $contact->name }}</td>
-            <td class="px-4 py-2">{{ $contact->email }}</td>
-            <td class="px-4 py-2">{{ Str::limit($contact->message, 50) }}</td>
-            <td class="px-4 py-2 flex gap-2">
-                <a href="{{ route('admin.contacts.show', $contact) }}" class="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition">Voir</a>
-                <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" onsubmit="return confirm('Supprimer ce message ?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition">Supprimer</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-gray-200 dark:bg-gray-700 text-left">
+            <tr>
+                <th class="px-4 py-2">Nom</th>
+                <th class="px-4 py-2">Email</th>
+                <th class="px-4 py-2">Message</th>
+                <th class="px-4 py-2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($contacts as $contact)
+            <tr class="border-b border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <td class="px-4 py-2">{{ $contact->name }}</td>
+                <td class="px-4 py-2">{{ $contact->email }}</td>
+                <td class="px-4 py-2">{{ Str::limit($contact->message, 50) }}</td>
+                <td class="px-4 py-2 flex gap-2">
+                    <!-- Voir -->
+                    <a href="{{ route('admin.contacts.show', $contact) }}" class="p-2 rounded hover:bg-blue-100 dark:hover:bg-blue-800" title="Voir">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 hover:text-blue-700" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 3C5 3 1.73 7.11 1 10c.73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zM10 15a5 5 0 110-10 5 5 0 010 10z"/>
+                            <path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>
+                        </svg>
+                    </a>
+
+                    <!-- Supprimer -->
+                    <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" onsubmit="return confirm('Supprimer ce message ?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="p-2 rounded hover:bg-red-100 dark:hover:bg-red-800" title="Supprimer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 hover:text-red-700" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H3.5A1.5 1.5 0 002 5.5v1A1.5 1.5 0 003.5 8H4v9a2 2 0 002 2h8a2 2 0 002-2V8h.5A1.5 1.5 0 0018 6.5v-1A1.5 1.5 0 0016.5 4H15V3a1 1 0 00-1-1H6zm3 4a1 1 0 100 6 1 1 0 000-6zm-4 0a1 1 0 100 6 1 1 0 000-6zm8 0a1 1 0 100 6 1 1 0 000-6z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
 
 <div class="mt-4">{{ $contacts->links() }}</div>
 @endsection

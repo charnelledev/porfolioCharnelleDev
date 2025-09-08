@@ -13,7 +13,7 @@
     </div>
     <div>
         <label class="block mb-1">Description</label>
-        <textarea name="description" class="w-full border rounded p-2">{{ old('description') }}</textarea>
+        <textarea name="desc" class="w-full border rounded p-2">{{ old('desc') }}</textarea>
     </div>
     <div>
         <label class="block mb-1">Stack</label>
