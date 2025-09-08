@@ -23,13 +23,18 @@ class ServiceController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'icon' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
         Service::create($request->all());
 
-        return redirect()->route('admin.services.index')->with('success', 'Service ajouté avec succès.');
+        return redirect()->route('admin.services.index')
+                         ->with('success', 'Service ajouté avec succès.');
+    }
+
+    public function show(Service $service)
+    {
+        return view('admin.services.show', compact('service'));
     }
 
     public function edit(Service $service)
@@ -41,18 +46,19 @@ class ServiceController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'icon' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
         ]);
 
         $service->update($request->all());
 
-        return redirect()->route('admin.services.index')->with('success', 'Service mis à jour.');
+        return redirect()->route('admin.services.index')
+                         ->with('success', 'Service mis à jour avec succès.');
     }
 
     public function destroy(Service $service)
     {
         $service->delete();
-        return redirect()->route('admin.services.index')->with('success', 'Service supprimé.');
+        return redirect()->route('admin.services.index')
+                         ->with('success', 'Service supprimé avec succès.');
     }
 }

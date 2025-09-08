@@ -21,22 +21,25 @@ class TestimonialController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'role' => 'nullable|string|max:255',
             'message' => 'required|string',
-            'photo' => 'nullable|image',
+            'photo' => 'nullable|image|max:2048',
         ]);
 
-        $data = $request->all();
-
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('testimonials', 'public');
+            $validated['photo'] = $request->file('photo')->store('testimonials', 'public');
         }
 
-        Testimonial::create($data);
+        Testimonial::create($validated);
 
-        return redirect()->route('admin.testimonials.index')->with('success', 'Témoignage ajouté avec succès.');
+        return redirect()->route('admin.testimonials.index')->with('success', 'Témoignage ajouté.');
+    }
+
+    public function show(Testimonial $testimonial)
+    {
+        return view('admin.testimonials.show', compact('testimonial'));
     }
 
     public function edit(Testimonial $testimonial)
@@ -46,20 +49,18 @@ class TestimonialController extends Controller
 
     public function update(Request $request, Testimonial $testimonial)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'role' => 'nullable|string|max:255',
             'message' => 'required|string',
-            'photo' => 'nullable|image',
+            'photo' => 'nullable|image|max:2048',
         ]);
 
-        $data = $request->all();
-
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('testimonials', 'public');
+            $validated['photo'] = $request->file('photo')->store('testimonials', 'public');
         }
 
-        $testimonial->update($data);
+        $testimonial->update($validated);
 
         return redirect()->route('admin.testimonials.index')->with('success', 'Témoignage mis à jour.');
     }

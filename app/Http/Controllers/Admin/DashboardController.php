@@ -23,7 +23,16 @@ class DashboardController extends Controller
             ->groupBy('month')
             ->pluck('total', 'month')
             ->toArray();
+     $recentProjects = Project::latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('projects', 'services', 'testimonials', 'contacts', 'projectsPerMonth'));
-    }
+    return view('admin.dashboard', compact(
+        'projects',
+        'services',
+        'testimonials',
+        'contacts',
+        'projectsPerMonth',
+        'recentProjects'
+    ));
+}
+
 }

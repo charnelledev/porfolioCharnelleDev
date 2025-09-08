@@ -23,14 +23,19 @@ class ContactController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'subject' => 'nullable|string|max:255',
+            'email' => 'required|email|max:255',
             'message' => 'required|string',
         ]);
 
         Contact::create($request->all());
 
-        return redirect()->route('admin.contacts.index')->with('success', 'Message ajouté avec succès.');
+        return redirect()->route('admin.contacts.index')
+                         ->with('success', 'Message ajouté avec succès.');
+    }
+
+    public function show(Contact $contact)
+    {
+        return view('admin.contacts.show', compact('contact'));
     }
 
     public function edit(Contact $contact)
@@ -42,19 +47,20 @@ class ContactController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'subject' => 'nullable|string|max:255',
+            'email' => 'required|email|max:255',
             'message' => 'required|string',
         ]);
 
         $contact->update($request->all());
 
-        return redirect()->route('admin.contacts.index')->with('success', 'Message mis à jour.');
+        return redirect()->route('admin.contacts.index')
+                         ->with('success', 'Message mis à jour avec succès.');
     }
 
     public function destroy(Contact $contact)
     {
         $contact->delete();
-        return redirect()->route('admin.contacts.index')->with('success', 'Message supprimé.');
+        return redirect()->route('admin.contacts.index')
+                         ->with('success', 'Message supprimé avec succès.');
     }
 }
